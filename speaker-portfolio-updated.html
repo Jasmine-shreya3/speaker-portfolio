@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#542B38">
+  <meta name="description" content="Jasmine Shreya P — Speaker, Author and Student Leader. Exploring communication, leadership, human behaviour and personal growth.">
+  <title>Jasmine Shreya P | Speaker · Author · Student Leader</title>
+
+  <style>
+    :root {
+      --burgundy: #542B38;
+      --wine: #793F50;
+      --blush: #D5A6A2;
+      --rose-cream: #F3E8E3;
+      --warm-white: #FDF9F6;
+      --espresso: #34272B;
+      --muted: #62545A;
+      --line: #E5D2CE;
+      --white: #FFFFFF;
+      --shadow: 0 18px 50px rgba(84, 43, 56, .10);
+      --radius: 22px;
+      --max-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--warm-white);
+      color: var(--espresso);
+      font-family: "Aptos", "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      font-weight: 600;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .container { width: min(var(--max-width), calc(100% - 44px)); margin: 0 auto; }
+    .eyebrow {
+      color: var(--wine);
+      font-size: .76rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .section { padding: 104px 0; }
+    .section-heading { max-width: 760px; margin-bottom: 42px; }
+    .section-heading h2 {
+      margin: 9px 0 12px;
+      color: var(--burgundy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.25rem, 5vw, 3.7rem);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -.035em;
+    }
+    .section-heading p { margin: 0; color: var(--muted); font-weight: 650; font-size: 1.06rem; }
+    .accent { color: var(--wine); }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 8px 13px; color: var(--burgundy);
+      background: rgba(255,255,255,.6); font-size: .78rem; font-weight: 800;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(253,249,246,.96);
+      border-bottom: 1px solid rgba(213,166,162,.45);
+      backdrop-filter: blur(14px);
+    }
+    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand {
+      text-decoration: none; color: var(--burgundy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.42rem; font-weight: 800; letter-spacing: -.04em;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--wine); }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a {
+      text-decoration: none; color: var(--burgundy);
+      font-size: .82rem; font-weight: 800; transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: #A14E68; }
+    .nav-contact {
+      background: var(--burgundy); color: var(--warm-white) !important;
+      padding: 10px 16px; border-radius: 999px;
+    }
+    .menu-toggle {
+      display: none; border: 1px solid var(--line); background: var(--warm-white);
+      color: var(--burgundy); border-radius: 12px; padding: 8px 12px;
+      font-weight: 800; cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 88px 0 94px;
+      background:
+        radial-gradient(circle at 88% 16%, rgba(213,166,162,.34), transparent 28%),
+        linear-gradient(135deg, var(--warm-white) 0%, #F8EFEB 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 430px; height: 430px;
+      border: 1px solid rgba(121,63,80,.12); border-radius: 50%;
+      right: -190px; bottom: -250px; pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 70px; position: relative; z-index: 1; }
+    .hero h1 {
+      margin: 17px 0 12px; color: var(--burgundy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.5rem, 8vw, 6.8rem); line-height: .98;
+      letter-spacing: -.06em; font-weight: 700;
+    }
+    .identity-line {
+      color: var(--espresso); font-size: .88rem; font-weight: 900;
+      letter-spacing: .13em; text-transform: uppercase;
+    }
+    .hero-tagline {
+      color: var(--wine); font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.65rem, 3.4vw, 2.65rem); line-height: 1.2;
+      font-weight: 700; margin: 28px 0 18px; max-width: 640px;
+    }
+    .hero-copy { max-width: 600px; color: var(--muted); font-size: 1.05rem; font-weight: 650; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 49px; padding: 12px 20px; border-radius: 999px;
+      text-decoration: none; font-size: .88rem; font-weight: 850;
+      border: 2px solid var(--burgundy); transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--burgundy); color: var(--warm-white); }
+    .button-secondary { color: var(--burgundy); background: transparent; }
+    .hero-visual { min-height: 470px; display: flex; align-items: center; justify-content: center; }
+    .portrait-frame {
+      width: min(100%, 365px); aspect-ratio: 4 / 5; border-radius: 190px 190px 24px 24px;
+      background: linear-gradient(145deg, #E8D1CD, #F5E8E3 55%, #C88F98);
+      border: 9px solid rgba(255,255,255,.78); box-shadow: var(--shadow);
+      position: relative; display: grid; place-items: center; overflow: hidden;
+    }
+    .portrait-frame::before {
+      content: ""; position: absolute; inset: 18px; z-index: 1; pointer-events: none;
+      border: 1px solid rgba(84,43,56,.22); border-radius: 180px 180px 15px 15px;
+    }
+    .portrait-frame img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .portrait-placeholder {
+      position: relative; z-index: 1; text-align: center; padding: 30px;
+      color: var(--burgundy); max-width: 260px;
+    }
+    .portrait-placeholder strong { display: block; font-family: Georgia,serif; font-size: 2rem; line-height: 1.1; }
+    .portrait-placeholder span { display: block; margin-top: 12px; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 850; }
+    .portrait-note {
+      position: absolute; bottom: 24px; left: -22px; z-index: 2;
+      background: var(--burgundy); color: var(--warm-white); padding: 15px 19px;
+      border-radius: 14px; box-shadow: var(--shadow); font-size: .83rem; font-weight: 800;
+    }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 70px; align-items: start; }
+    .about-aside {
+      background: var(--burgundy); color: var(--warm-white); border-radius: var(--radius);
+      padding: 30px; min-height: 270px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .about-aside .big-mark { font-family: Georgia,serif; font-size: 5rem; line-height: 1; color: var(--blush); }
+    .about-aside p { margin: 20px 0 0; font-family: Georgia,serif; font-size: 1.5rem; line-height: 1.3; font-weight: 700; }
+    .about-copy h3 {
+      color: var(--wine); font-family: Georgia,serif; font-size: clamp(1.5rem, 3vw, 2.1rem);
+      line-height: 1.3; margin: 0 0 20px; font-weight: 700;
+    }
+    .about-copy p { margin: 0 0 16px; color: var(--muted); font-weight: 650; }
+
+    /* Experience */
+    .experience-section { background: var(--rose-cream); }
+    .experience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .experience-card {
+      background: var(--warm-white); border: 1px solid rgba(213,166,162,.55);
+      border-radius: var(--radius); padding: 28px; min-height: 220px;
+      box-shadow: 0 8px 25px rgba(84,43,56,.045);
+    }
+    .card-number { color: var(--blush); font-family: Georgia,serif; font-size: 2.3rem; font-weight: 800; line-height: 1; }
+    .experience-card h3 { color: var(--burgundy); margin: 18px 0 10px; font-size: 1.2rem; font-weight: 900; }
+    .experience-card p { color: var(--muted); margin: 0; font-weight: 650; }
+    .experience-card ul { margin: 12px 0 0; padding-left: 19px; color: var(--muted); }
+    .experience-card li { padding: 3px 0; font-weight: 650; }
+
+    /* Speaking gallery */
+    .gallery-section { background: var(--warm-white); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .gallery-item {
+      min-height: 290px; position: relative; overflow: hidden; border-radius: 20px;
+      border: 1px solid var(--line); background: linear-gradient(145deg, #F3E8E3, #E8D1CD);
+      box-shadow: 0 8px 25px rgba(84,43,56,.07); display: grid; place-items: center;
+    }
+    .gallery-item img { width: 100%; height: 100%; min-height: 290px; object-fit: cover; position: absolute; inset: 0; }
+    .gallery-placeholder { padding: 24px; text-align: center; color: var(--burgundy); position: relative; z-index: 1; }
+    .gallery-placeholder strong { display: block; font-family: Georgia,serif; font-size: 1.35rem; }
+    .gallery-placeholder span { display: block; margin-top: 7px; font-size: .78rem; font-weight: 800; }
+    .gallery-caption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 30px 17px 14px;
+      color: white; font-weight: 850; background: linear-gradient(transparent, rgba(52,39,43,.78)); }
+
+    /* Ideas */
+    .idea-feature {
+      display: grid; grid-template-columns: 1fr .78fr; gap: 38px; align-items: stretch;
+      background: var(--burgundy); color: var(--warm-white); border-radius: 28px; padding: clamp(28px, 5vw, 55px);
+      overflow: hidden; position: relative;
+    }
+    .idea-feature::after {
+      content: "“"; position: absolute; right: 30px; top: -90px;
+      color: rgba(213,166,162,.16); font-family: Georgia,serif; font-size: 25rem; line-height: 1;
+    }
+    .idea-feature > * { position: relative; z-index: 1; }
+    .idea-label { color: var(--blush); text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; font-weight: 900; }
+    .idea-feature h3 {
+      font-family: Georgia,serif; font-size: clamp(2.4rem, 5vw, 4.3rem);
+      line-height: 1.02; margin: 17px 0 12px; font-weight: 700; letter-spacing: -.04em;
+    }
+    .idea-subtitle { color: #F0D9D8; font-size: 1.05rem; font-weight: 800; }
+    .idea-feature p { color: #F7EDEA; font-weight: 650; max-width: 620px; }
+    .idea-side {
+      align-self: center; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 20px; padding: 25px;
+    }
+    .idea-side h4 { margin: 0 0 14px; color: var(--blush); font-size: .83rem; text-transform: uppercase; letter-spacing: .1em; }
+    .idea-side ul { margin: 0; padding-left: 19px; }
+    .idea-side li { padding: 7px 0; color: var(--warm-white); font-weight: 650; }
+
+    /* Writing */
+    .writing-section { background: #FBF3EF; }
+    .book-card {
+      display: grid; grid-template-columns: .65fr 1.35fr; gap: 38px; align-items: center;
+      background: var(--warm-white); border: 1px solid var(--line); border-radius: 26px;
+      padding: 30px; box-shadow: var(--shadow);
+    }
+    .book-cover-slot {
+      min-height: 310px; max-width: 225px; width: 100%; margin: 0 auto;
+      aspect-ratio: 3 / 4; background: var(--rose-cream);
+      border: 1px dashed var(--blush); border-radius: 4px;
+      box-shadow: 12px 14px 0 #E8D8D0; overflow: hidden;
+      display: grid; place-items: center;
+    }
+    .book-cover-slot img {
+      width: 100%; height: 100%; min-height: 310px; object-fit: contain;
+      display: block; background: var(--warm-white);
+    }
+    .book-cover-fallback {
+      min-height: 310px; padding: 25px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      color: var(--burgundy); font-weight: 800;
+    }
+    .book-cover-fallback strong { font-family: Georgia,serif; font-size: 1.35rem; }
+    .book-cover-fallback span { margin-top: 10px; font-size: .78rem; color: var(--muted); }
+    .book-copy h3 { color: var(--burgundy); font-family: Georgia,serif; font-size: 2.2rem; margin: 0 0 7px; }
+    .book-copy .role { color: var(--wine); font-size: .76rem; letter-spacing: .14em; font-weight: 900; text-transform: uppercase; }
+    .book-copy p { color: var(--muted); font-weight: 650; }
+    .writing-note { margin-top: 28px; padding: 24px 27px; border-left: 5px solid var(--wine); background: var(--rose-cream); border-radius: 0 16px 16px 0; }
+    .writing-note strong { color: var(--burgundy); }
+    .writing-note p { margin: 5px 0 0; color: var(--muted); }
+
+    /* Contact */
+    .contact-section { background: var(--burgundy); color: var(--warm-white); }
+    .contact-section .section-heading h2 { color: var(--warm-white); }
+    .contact-section .section-heading p { color: #F0D9D8; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-card {
+      display: flex; align-items: center; gap: 17px; padding: 23px;
+      border: 1px solid rgba(255,255,255,.22); border-radius: 17px;
+      background: rgba(255,255,255,.07); text-decoration: none; min-width: 0;
+      transition: background .2s, transform .2s;
+    }
+    .contact-card:hover { background: rgba(255,255,255,.13); transform: translateY(-2px); }
+    .contact-icon {
+      width: 47px; height: 47px; flex: 0 0 47px; display: grid; place-items: center;
+      background: var(--blush); color: var(--burgundy); border-radius: 50%; font-size: 1.2rem; font-weight: 900;
+    }
+    .contact-card small { display: block; color: var(--blush); text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; font-weight: 900; }
+    .contact-card strong { display: block; color: var(--warm-white); overflow-wrap: anywhere; font-size: .98rem; }
+    .contact-cta { margin-top: 35px; color: #F0D9D8; font-family: Georgia,serif; font-size: 1.35rem; font-weight: 700; }
+
+    /* Footer */
+    footer { background: #3B202B; color: #F7EDEA; padding: 24px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    footer p { margin: 0; font-size: .8rem; font-weight: 700; }
+    footer a { color: var(--blush); text-decoration: none; font-weight: 850; }
+
+    .reveal { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .js-ready .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+      .js-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .75rem; }
+      .hero-grid { gap: 35px; }
+      .about-grid { gap: 35px; }
+      .idea-feature { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 34px, var(--max-width)); }
+      .section { padding: 76px 0; }
+      .nav-wrap { min-height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; left: 0; right: 0; top: 68px;
+        padding: 18px 22px 22px; background: var(--warm-white);
+        border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+        flex-direction: column; align-items: stretch; gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 4px; font-size: .9rem; }
+      .nav-links .nav-contact { text-align: center; margin-top: 8px; padding: 11px; }
+      .hero { padding: 65px 0 70px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+      .hero h1 { font-size: clamp(3.25rem, 15vw, 5.2rem); }
+      .hero-visual { min-height: 360px; }
+      .portrait-frame { width: min(78%, 310px); }
+      .portrait-note { left: -12px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-aside { min-height: 210px; }
+      .experience-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .book-card { grid-template-columns: 1fr; padding: 24px; }
+      .book-copy { text-align: center; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .identity-line { font-size: .72rem; letter-spacing: .09em; }
+      .hero-tagline { font-size: 1.65rem; }
+      .button { width: 100%; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .idea-feature { padding: 25px; }
+      .idea-feature h3 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Jasmine Shreya P home">JASMINE <span>SHREYA P.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation">MENU</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">ABOUT</a>
+        <a href="#experience">EXPERIENCE</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#ideas">IDEAS & TALKS</a>
+        <a href="#writing">WRITING</a>
+        <a class="nav-contact" href="#contact">LET'S CONNECT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01. IDENTITY -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow">Welcome to my speaker portfolio</span>
+          <h1>Jasmine<br>Shreya P</h1>
+          <div class="identity-line">Speaker <span class="accent">·</span> Author <span class="accent">·</span> Student Leader</div>
+          <p class="hero-tagline">Ideas worth sharing.<br>Stories worth hearing.</p>
+          <p class="hero-copy">Exploring communication, leadership, human behaviour and personal growth — through speaking, writing and meaningful conversations.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#about">GET TO KNOW ME</a>
+            <a class="button button-secondary" href="#experience">EXPLORE MY JOURNEY</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="portrait-frame">
+            <img src="portrait.jpeg" alt="Jasmine Shreya P">
+            <div class="portrait-note">Ideas · Expression · Growth</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. ABOUT -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <aside class="about-aside reveal">
+          <div class="big-mark">“</div>
+          <p>Curiosity shapes my questions. Communication gives them a voice.</p>
+        </aside>
+        <div class="about-copy reveal">
+          <div class="eyebrow">02 — About</div>
+          <div class="section-heading">
+            <h2>The person behind the ideas.</h2>
+          </div>
+          <h3>A mind interested in technology, a voice drawn to communication, and a writer who finds meaning in words.</h3>
+          <p>All guided by a curiosity about the way people think, grow and see the world.</p>
+          <p>I find myself drawn to spaces where ideas can be explored, perspectives can be questioned and experiences can be expressed. Whether through speaking, writing or leadership, I enjoy connecting with ideas that encourage reflection and meaningful conversations.</p>
+          <span class="pill">Information Technology Student · FXEC, Tirunelveli</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. SPEAKING & LEADERSHIP -->
+    <section class="section experience-section" id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">03 — Experience</div>
+          <h2>Speaking & Leadership</h2>
+          <p>Finding my voice. Learning to lead. Connecting through ideas.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card reveal">
+            <div class="card-number">01</div>
+            <h3>Public Speaking & Hosting</h3>
+            <p>Experiences that have helped me communicate with audiences and become more confident expressing ideas.</p>
+            <ul>
+              <li>Hosting college events and College Day programmes</li>
+              <li>Participation in public-speaking activities</li>
+              <li>Just a Minute competition winner</li>
+              <li>Technical talks and presentations</li>
+            </ul>
+          </article>
+          <article class="experience-card reveal">
+            <div class="card-number">02</div>
+            <h3>Leadership & Community</h3>
+            <p>Learning responsibility, collaboration and community engagement through leadership.</p>
+            <ul>
+              <li>President, Lions Club of Nagercoil Town (2026–27)</li>
+            </ul>
+          </article>
+          <article class="experience-card reveal">
+            <div class="card-number">03</div>
+            <h3>Communication & Global Perspectives</h3>
+            <p>Exploring discussion, diplomacy and the value of understanding different viewpoints.</p>
+            <ul>
+              <li>Model United Nations (MUN) participation</li>
+              <li>Communication and discussion-based activities</li>
+            </ul>
+          </article>
+          <article class="experience-card reveal">
+            <div class="card-number">04</div>
+            <h3>Community Engagement & Recognition</h3>
+            <p>Committed to community service, responsibility and leadership through Lions.</p>
+            <ul>
+              <li>Recognised by the Lions International Governor as the youngest president in the history of Lions International</li>
+              <li>Serving as President, Lions Club of Nagercoil Town (2026–27)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. SPEAKING GALLERY -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">04 — Speaking Gallery</div>
+          <h2>Moments, voices and experiences.</h2>
+          <p>A glimpse of the stages, gatherings and conversations that have shaped my journey.</p>
+        </div>
+       <div class="gallery-grid">
+  <figure class="gallery-item reveal">
+    <img src="public.jpeg" alt="Jasmine Shreya P during a public speaking event">
+    <figcaption class="gallery-caption">Public speaking</figcaption>
+  </figure>
+
+  <figure class="gallery-item reveal">
+    <img src="event.jpeg" alt="Jasmine Shreya P hosting an event">
+    <figcaption class="gallery-caption">Event hosting</figcaption>
+  </figure>
+
+  <figure class="gallery-item reveal">
+    <img src="college.jpeg" alt="Jasmine Shreya P at a college event">
+    <figcaption class="gallery-caption">College events</figcaption>
+  </figure>
+
+  <figure class="gallery-item reveal">
+    <img src="leadership.jpeg" alt="Jasmine Shreya P in a leadership role">
+    <figcaption class="gallery-caption">Leadership</figcaption>
+  </figure>
+
+  <figure class="gallery-item reveal">
+    <img src="community.jpeg" alt="Jasmine Shreya P at a community engagement event">
+    <figcaption class="gallery-caption">Community engagement</figcaption>
+  </figure>
+
+  <figure class="gallery-item reveal">
+    <img src="presentation.jpeg" alt="Jasmine Shreya P delivering a presentation">
+    <figcaption class="gallery-caption">Presentations & talks</figcaption>
+  </figure>
+</div>
+      </div>
+    </section>
+
+    <!-- 05. IDEAS & TALKS -->
+    <section class="section" id="ideas">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">05 — Ideas & Talks</div>
+          <h2>Ideas that invite a different perspective.</h2>
+          <p>Questions worth exploring. Perspectives worth reconsidering.</p>
+        </div>
+        <article class="idea-feature reveal">
+          <div>
+            <div class="idea-label">Featured talk · Proposed TEDx topic</div>
+            <h3>Beyond the<br>Finish Line</h3>
+            <div class="idea-subtitle">Redefining Success Beyond the Final Result</div>
+            <p>We often celebrate the result, but overlook the progress that happens along the way. What if success deserves a broader definition than simply reaching the finish line?</p>
+            <p>The idea is not that winning or achieving goals does not matter. It is that the final result should not become the only measure of achievement.</p>
+          </div>
+          <div class="idea-side">
+            <h4>The questions I explore</h4>
+            <ul>
+              <li>Why do we measure achievement primarily through visible results?</li>
+              <li>Can progress have value even when the outcome isn't what we hoped for?</li>
+              <li>How do expectations and comparisons shape our understanding of success?</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. WRITING & PUBLICATIONS -->
+    <section class="section writing-section" id="writing">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">06 — Writing & Publications</div>
+          <h2>Ideas expressed through words.</h2>
+          <p>A love for reading, a passion for writing, and a journey into authorship.</p>
+        </div>
+        <article class="book-card reveal">
+  <div>
+    <div class="book-cover-slot">
+      <img src="cover.jpeg" alt="Growth by Choice book cover"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="book-cover-fallback" style="display:none;">
+        <strong>Growth by Choice</strong>
+        <span>Your actual book cover will appear here.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="book-copy">
+    <div class="role">Author</div>
+    <h3>Growth by Choice</h3>
+    <p>A book reflecting on personal growth, choices and the mindset through which we approach life.</p>
+    <p>Writing gives me another way to explore ideas, share reflections and connect with readers beyond a spoken conversation.</p>
+
+    <a class="button button-primary"
+       href="https://www.amazon.com/gp/product/B0HSMNKDCN/ref=ox_sc_act_image_1?smid=ATVPDKIKX0DER&psc=1"
+       target="_blank" rel="noopener">
+       EXPLORE THE BOOK
+    </a>
+  </div>
+</article>
+        <div class="writing-note reveal">
+          <strong>Selected writing & reflections</strong>
+          <p>Alongside my book, I regularly write blogs on Medium, exploring ideas around technology, mindset, personal growth, communication and different perspectives. Writing is another way I express my thoughts, share what I learn and engage with ideas that matter to me.</p>
+
+<a class="button button-primary"
+   href="https://medium.com/@Jasmineshreya"
+   target="_blank" rel="noopener">
+   EXPLORE MY WRITINGS
+</a>
+      </div>
+    </section>
+
+    <!-- 06. CONNECT -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow" style="color: var(--blush);">07 — Connect</div>
+          <h2>Let's connect.</h2>
+          <p>For speaking opportunities, collaborations, professional conversations or simply to exchange ideas, I'd love to connect.</p>
+        </div>
+        <div class="contact-grid reveal">
+          <a class="contact-card" href="mailto:jasmineshreyaofficial@gmail.com">
+            <span class="contact-icon" aria-hidden="true">✉</span>
+            <span><small>Email</small><strong>jasmineshreyaofficial@gmail.com</strong></span>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/jasmine-shreya-p-501a09327/" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon" aria-hidden="true">in</span>
+            <span><small>LinkedIn</small><strong>Connect with Jasmine Shreya P</strong></span>
+          </a>
+        </div>
+        <div class="contact-cta reveal">Every meaningful conversation starts somewhere.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Jasmine Shreya P. All rights reserved.</p>
+      <p><a href="#home">BACK TO TOP ↑</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "CLOSE" : "MENU";
+    });
+
+    // Close mobile navigation after selecting a section
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "MENU";
+      });
+    });
+
+    // Automatic footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Subtle reveal effects; content remains visible if JavaScript is unavailable
+    document.documentElement.classList.add("js-ready");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
